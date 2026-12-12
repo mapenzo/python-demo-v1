@@ -20,6 +20,11 @@ LOCKFILES = re.compile(
 )
 
 
+# Los marcadores que deja `sync_template.py` cuando un archivo editado choca con el template.
+CONFLICT_START = re.compile(rb"^<{7} local\r?$", re.MULTILINE)
+CONFLICT_END = re.compile(rb"^>{7} template\r?$", re.MULTILINE)
+
+
 def say(message):
     print(message, flush=True)
 
@@ -38,12 +43,30 @@ def staged_files():
     return [name for name in names if not IGNORED.search(name)]
 
 
+def files_with_conflict_markers(names):
+    """Archivos del índice con los marcadores de conflicto de sync (se lee el índice, no el árbol de trabajo)."""
+    found = []
+    for name in names:
+        proc = subprocess.run(["git", "show", f":{name}"], cwd=ROOT, capture_output=True)
+        if proc.returncode == 0 and CONFLICT_START.search(proc.stdout) and CONFLICT_END.search(proc.stdout):
+            found.append(name)
+    return found
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if os.environ.get("SKIP_SECURITY") == "1":
         say("pre-commit: security checks skipped (SKIP_SECURITY=1)")
         return 0
+
+    marked = files_with_conflict_markers(staged_files())
+    if marked:
+        say("pre-commit: marcadores de conflicto sin resolver (<<<<<<< local ... >>>>>>> template) en:")
+        for name in marked:
+            say(f"  {name}")
+        say("Resuélvelos y vuelve a hacer git add, o usa --no-verify.")
+        return 1
 
     say("pre-commit: gitleaks on staged files")
     status = step("secrets_review.py", "--staged", "--fail-on")

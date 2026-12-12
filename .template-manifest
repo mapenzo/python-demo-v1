@@ -1,6 +1,6 @@
-# template v0.3.0 b8de91e03219a94e25ee2ab3c7c01f7fc97929de
-# generated 2026-12-12T09:23:07Z
-.template/AGENTS.md	176b2504e33384936f246db2603098c4a4b564be
+# template v0.3.1 ac7ac9f34817f0d4064169e474c7c1d475722b25
+# generated 2026-12-12T19:49:57Z
+.template/AGENTS.md	6aef96ee017f39c5e1c4ace86cf8ea3bfebf8629
 .gitattributes	eb8a834c481a6348fc9a4ed241e312ae5978b2b9
 .gitleaks.toml	d8cd8f09906d99eb2228921f38eb4d7958680299
 .semgrepignore	3d773aab677efc436a09acb6391051be00b161f9
@@ -20,7 +20,7 @@ scripts/bootstrap.py	0587b9e2213fe6b330500de8bc3b75009a6f6ec4
 scripts/pins.json	389cec08f0c8bdec100ed324108901509ef9193d
 scripts/check.cmd	0ee9cf9d69b585997bdd88e3c6215f2ce429d9f1
 scripts/install_hooks.py	a4fe8f1bb084bbd177c1c834d216f718546f8d31
-scripts/pre_commit.py	18512c1349e0664ea870f5ee6ccf04f74aa6c661
+scripts/pre_commit.py	b9c84a24819b79bd5efa25fbb42c71acbb309b12
 scripts/_python.ps1	44ac08e268100fc29768fb379f4278d4aa0c8125
 scripts/run.cmd	239f4b8068b2c9c5eedf518cdb842b4e5d45689d
 scripts/run.ps1	8c6ecdba30dd49708b220323b8211ccbad8a64a5

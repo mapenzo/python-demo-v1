@@ -1,7 +1,7 @@
 # Reglas del template
 
 Este archivo lo gestiona el template y llega con `/sync`. No lo edites en el
-proyecto: un cambio local queda en conflicto y deja de recibir correcciones.
+proyecto: un cambio local se fusiona con las correcciones y, si chocan, queda con marcadores de conflicto.
 Las convenciones propias del proyecto van en `AGENTS.md`.
 
 ## Toolchain
@@ -107,10 +107,11 @@ bootstrap, `check.py`, gitleaks, Semgrep (`--all --fail-on ERROR`) y Trivy (`--f
 - Bloquea el commit si gitleaks detecta un secreto o Semgrep reporta ERROR.
 - Corre Trivy y bloquea si hay HIGH o CRITICAL cuando se stagea un lockfile o manifest de dependencias.
 - Si falta el toolchain, el hook falla cerrado y pide el bootstrap (`scripts\bootstrap.cmd` o `sh scripts/bootstrap.sh`).
+- Bloquea el commit si un archivo staged conserva marcadores de conflicto de `/sync`.
 - Bypass: `SKIP_SECURITY=1` o `git commit --no-verify`. Decir el motivo si se usa.
 
 ## Archivos del template
 
 - `.template-manifest` lista los archivos que gestiona el template.
-- `/sync` informa de `create`, `update`, `conflict` y `orphan`; con `--apply` copia solo lo que el proyecto no editó.
+- `/sync` informa de `create`, `update`, `merge`, `conflict` y `orphan`. Con `--apply` copia lo que el proyecto no editó y fusiona (`merge`) lo que sí editó cuando los cambios no chocan. Si chocan, deja el archivo con marcadores `<<<<<<< local`, `=======` y `>>>>>>> template`: resuélvelos antes de commitear.
 - `orphan` es un archivo que el template dejó de gestionar: `/sync` no lo borra.
