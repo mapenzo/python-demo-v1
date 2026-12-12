@@ -1,0 +1,12 @@
+.tools/
+.security/
+__pycache__/
+.superpowers/
+.env
+.env.*
+!.env.example
+
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

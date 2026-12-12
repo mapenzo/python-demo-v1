@@ -1,0 +1,52 @@
+# Gestionado por el template (/sync). Verificación y seguridad en el servidor:
+# el hook local se puede saltar con --no-verify; este workflow no.
+name: template-checks
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .tools
+          key: tools-${{ runner.os }}-${{ hashFiles('scripts/pins.json', 'scripts/bootstrap.py') }}
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-${{ hashFiles('uv.lock') }}
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/opencode-sdc
+          key: sdc-${{ runner.os }}-${{ hashFiles('scripts/pins.json', 'scripts/bootstrap.py') }}
+
+      - name: Toolchain
+        run: sh scripts/bootstrap.sh
+
+      - name: Identidad git para los tests
+        run: |
+          git config --global user.name ci
+          git config --global user.email ci@example.invalid
+
+      - name: Verificación (checks.json)
+        run: python3 scripts/check.py
+
+      - name: Secretos (gitleaks)
+        run: python3 scripts/secrets_review.py --fail-on
+
+      - name: SAST (Semgrep)
+        run: python3 scripts/security_review.py --all --fail-on ERROR
+
+      - name: CVE (Trivy)
+        run: python3 scripts/cve_review.py --fail-on

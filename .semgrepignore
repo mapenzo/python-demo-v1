@@ -1,0 +1,16 @@
+.tools/
+.git/
+.security/
+fixtures/
+node_modules/
+dist/
+build/
+out/
+coverage/
+vendor/
+.venv/
+venv/
+.tox/
+target/
+*.min.js
+*.min.css

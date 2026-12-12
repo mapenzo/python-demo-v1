@@ -1,0 +1,8 @@
+{
+  "test": ["uv", "run", "--locked", "--group", "dev", "pytest", "-q"],
+  "lint": [
+    ["uv", "run", "--locked", "--group", "dev", "ruff", "check", "."],
+    ["uv", "run", "--locked", "--group", "dev", "ruff", "format", "--check", "."]
+  ],
+  "typecheck": ["uv", "run", "--locked", "--group", "dev", "mypy", "src"]
+}

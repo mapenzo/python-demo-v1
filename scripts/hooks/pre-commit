@@ -1,0 +1,23 @@
+#!/bin/sh
+# Hook de git: delega en scripts/pre_commit.py con el Python del toolchain.
+# Git ejecuta este archivo con su propio sh (también en Windows): no hace falta sh en el PATH.
+ROOT=$(git rev-parse --show-toplevel) || exit 0
+
+PY=
+if [ -f "$ROOT/.tools/python-path" ]; then
+    read -r PY < "$ROOT/.tools/python-path"
+fi
+[ -n "$PY" ] && [ -f "$PY" ] || PY=${PYTHON:-}
+if [ -z "$PY" ]; then
+    for candidate in python3 python; do
+        if command -v "$candidate" > /dev/null 2>&1; then
+            PY=$candidate
+            break
+        fi
+    done
+fi
+if [ -z "$PY" ] || { [ ! -f "$PY" ] && ! command -v "$PY" > /dev/null 2>&1; }; then
+    echo "pre-commit: python no encontrado. Ejecuta el bootstrap (scripts\\bootstrap.cmd o scripts/bootstrap.sh)."
+    exit 1
+fi
+exec "$PY" "$ROOT/scripts/pre_commit.py" "$@"

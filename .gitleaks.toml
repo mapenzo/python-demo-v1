@@ -1,0 +1,24 @@
+# Keep the default rules; a config file alone would replace them.
+[extend]
+useDefault = true
+
+# Local tooling, caches and generated output are not project secrets.
+[allowlist]
+description = "Local tooling, caches and generated output"
+paths = [
+  '''(^|/)\.tools/''',
+  '''(^|/)\.security/''',
+  '''(^|/)\.git/''',
+  '''(^|/)\.superpowers/''',
+  '''(^|/)__pycache__/''',
+  '''\.pyc$''',
+  '''(^|/)node_modules/''',
+  '''(^|/)dist/''',
+  '''(^|/)build/''',
+  '''(^|/)coverage/''',
+  '''(^|/)vendor/''',
+  '''(^|/)\.venv/''',
+  '''(^|/)venv/''',
+  '''(^|/)\.tox/''',
+  '''(^|/)target/''',
+]
